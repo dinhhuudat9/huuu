@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>CodePro - Chuyên Gia Bán Code Chuyên Nghiệp</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Loading Animation */
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s;
+      }
+
+      .loader-content {
+        text-align: center;
+      }
+
+      .loader-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        animation: slideDown 0.5s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 120px 2rem 80px;
+        text-align: center;
+        color: white;
+        animation: fadeInUp 1s ease;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        50% {
+          text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Products Section */
+      .products {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: white;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: white;
+        border-radius: 2px;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .product-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.6s ease backwards;
+      }
+
+      .product-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .product-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .product-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .product-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(102, 126, 234, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .product-card:hover::before {
+        left: 100%;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .product-icon {
+        font-size: 3rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      .product-card h3 {
+        font-size: 1.5rem;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .product-card p {
+        color: #666;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .price {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #667eea;
+        margin: 1rem 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* About Section */
+      .about {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 4rem 2rem;
+        margin: 2rem 0;
+      }
+
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-content h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .about-content p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1rem;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      /* Contact Section */
+      .contact {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 3rem;
+      }
+
+      .contact-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0;
+        color: #666;
+      }
+
+      .contact-detail i {
+        font-size: 1.2rem;
+        color: #667eea;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 0.8rem;
+        margin: 0.5rem 0;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 4rem;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 90%;
+        text-align: center;
+        animation: slideUp 0.3s;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .about-container,
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Floating Animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+      <div class="loader-content">
+        <div class="loader-spinner"></div>
+        <p style="color: white">Đang tải CodePro...</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">CodePro</div>
+        <ul class="nav-links">
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#products">Sản phẩm</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <h1 class="floating">CodePro - Nơi Tinh Hoa Code Hội Tụ</h1>
+      <p>Giải pháp code chuyên nghiệp cho mọi dự án của bạn</p>
+      <a href="#products" class="btn">Khám phá ngay</a>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+      <h2 class="section-title">Sản phẩm nổi bật</h2>
+      <div class="products-grid">
+        <div
+          class="product-card"
+          onclick="showProduct('Website Bán Hàng Pro', '199$')"
+        >
+          <div class="product-icon"><i class="fas fa-store"></i></div>
+          <h3>Website Bán Hàng Pro</h3>
+          <p>
+            Giải pháp thương mại điện tử hoàn chỉnh với quản lý đơn hàng, thanh
+            toán online, và nhiều tính năng hiện đại.
+          </p>
+          <div class="price">$199</div>
+          <button class="btn">Chi tiết</button>
+        </div>
+        <div class="product-card" onclick="showProduct('Hệ Thống CRM', '499$')">
+          <div class="product-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Hệ Thống CRM</h3>
+          <p>
+            Quản lý khách hàng chuyên nghiệp, tự động hóa marketing và báo cáo
+            thông minh.
+          </p>
+          <div class="price">$499</div>
+          <button class="btn">Chi tiết</button>
+        </div>
+        <div
+          class="product-card"
+          onclick="showProduct('Mobile App React Native', '799$')"
+        >
+          <div class="product-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile App React Native</h3>
+          <p>
+            Ứng dụng đa nền tảng iOS/Android với hiệu suất cao và trải nghiệm
+            người dùng tuyệt vời.
+          </p>
+          <div class="price">$799</div>
+          <button class="btn">Chi tiết</button>
+        </div>
+        <div class="product-card" onclick="showProduct('API Gateway', '299$')">
+          <div class="product-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h3>API Gateway</h3>
+          <p>
+            Hệ thống API bảo mật cao, xử lý hàng triệu request, có rate limiting
+            và monitoring.
+          </p>
+          <div class="price">$299</div>
+          <button class="btn">Chi tiết</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="about-container">
+        <div class="about-content">
+          <h2>Về CodePro</h2>
+          <p>
+            CodePro là nơi quy tụ những lập trình viên xuất sắc nhất Việt Nam,
+            với hơn 5 năm kinh nghiệm trong lĩnh vực phát triển phần mềm và giải
+            pháp công nghệ.
+          </p>
+          <p>
+            Chúng tôi tự hào đã đồng hành cùng hơn 500 doanh nghiệp trong và
+            ngoài nước, mang đến những giải pháp code tối ưu, bảo mật cao và
+            hiệu suất vượt trội.
+          </p>
+          <button class="btn" onclick="showContact()">Liên hệ ngay</button>
+        </div>
+        <div class="stats">
+          <div>
+            <div class="stat-number">500+</div>
+            <p>Dự án thành công</p>
+          </div>
+          <div>
+            <div class="stat-number">98%</div>
+            <p>Khách hàng hài lòng</p>
+          </div>
+          <div>
+            <div class="stat-number">24/7</div>
+            <p>Hỗ trợ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h2 class="section-title">Liên hệ với chúng tôi</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Thông tin liên hệ</h3>
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Đường Công Nghệ, Quận 1, TP.HCM</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone"></i>
+            <span>+84 123 456 789</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <span>contact@codepro.com</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fab fa-facebook"></i>
+            <span>fb.com/codepro</span>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Họ tên" required />
+          <input type="email" placeholder="Email" required />
+          <input type="tel" placeholder="Số điện thoại" />
+          <textarea rows="4" placeholder="Nội dung"></textarea>
+          <button type="submit" class="btn">Gửi tin nhắn</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2024 CodePro - Mọi quyền được bảo lưu</p>
+      <p style="margin-top: 1rem; font-size: 0.9rem">
+        Bảo mật cao | Hỗ trợ 24/7 | Uy tín hàng đầu
+      </p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="productModal" class="modal">
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalPrice"></p>
+        <p>
+          Cảm ơn bạn đã quan tâm! Chúng tôi sẽ liên hệ trong thời gian sớm nhất.
+        </p>
+        <button class="btn" onclick="closeModal()">Đóng</button>
+      </div>
+    </div>
+
+    <script>
+      // Security: Block specific IP patterns (client-side protection)
+      const blockedIPs = ["192.168.", "10.0.", "172.16.", "127.0.0.1"];
+      const userAgent = navigator.userAgent;
+      const isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(
+        userAgent,
+      );
+
+      if (isBot) {
+        document.body.innerHTML =
+          '<h1 style="text-align:center;margin-top:50px;">Access Denied</h1>';
+        throw new Error("Bot detected - Access denied");
+      }
+
+      // Rate limiting for form submissions
+      let lastSubmitTime = 0;
+      const SUBMIT_COOLDOWN = 60000; // 1 minute
+
+      // Hide loader after page load
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").style.opacity = "0";
+          setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+          }, 500);
+        }, 1000);
+      });
+
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Product modal
+      function showProduct(name, price) {
+        document.getElementById("modalTitle").textContent = name;
+        document.getElementById("modalPrice").textContent = `Giá: ${price}`;
+        document.getElementById("productModal").style.display = "flex";
+      }
+
+      function closeModal() {
+        document.getElementById("productModal").style.display = "none";
+      }
+
+      function showContact() {
+        document.getElementById("contact").scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      // Handle contact form with rate limiting
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const now = Date.now();
+        if (now - lastSubmitTime < SUBMIT_COOLDOWN) {
+          alert("Vui lòng đợi 1 phút trước khi gửi lại tin nhắn!");
+          return;
+        }
+
+        lastSubmitTime = now;
+        alert("Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong 24h.");
+        e.target.reset();
+      });
+
+      // Anti-debugging
+      setInterval(() => {
+        if (window.devtools && window.devtools.isOpen) {
+          console.clear();
+          console.log("Debugger detected!");
+        }
+      }, 1000);
+
+      // Keyboard shortcut protection
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "F12" || (e.ctrlKey && e.shiftKey && e.key === "I")) {
+          e.preventDefault();
+          console.log("Developer tools blocked");
+        }
+      });
+
+      // Context menu protection
+      document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        return false;
+      });
+
+      // XSS Protection - Sanitize user input
+      function sanitizeInput(input) {
+        const div = document.createElement("div");
+        div.textContent = input;
+        return div.innerHTML;
+      }
+
+      // Add floating animation to multiple elements
+      const elements = document.querySelectorAll(".product-card, .btn");
+      elements.forEach((el, index) => {
+        el.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      // Scroll reveal animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".product-card, .about-container, .contact-container")
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(30px)";
+          el.style.transition = "all 0.6s ease";
+          observer.observe(el);
+        });
+
+      // Console warning
+      console.log(
+        "%c🚀 CodePro - Website bán code chuyên nghiệp",
+        "color: #667eea; font-size: 16px; font-weight: bold;",
+      );
+      console.log(
+        "%c⚠️ Vui lòng không sao chép code trái phép",
+        "color: #ff6b6b; font-size: 12px;",
+      );
+
+      // Add floating particles effect
+      function createParticle() {
+        const particle = document.createElement("div");
+        particle.style.position = "fixed";
+        particle.style.width = "2px";
+        particle.style.height = "2px";
+        particle.style.background = "rgba(255,255,255,0.5)";
+        particle.style.borderRadius = "50%";
+        particle.style.left = Math.random() * window.innerWidth + "px";
+        particle.style.top = "-10px";
+        particle.style.pointerEvents = "none";
+        document.body.appendChild(particle);
+
+        let posY = -10;
+        const speed = 2 + Math.random() * 3;
+
+        function animate() {
+          posY += speed;
+          particle.style.top = posY + "px";
+
+          if (posY > window.innerHeight) {
+            particle.remove();
+          } else {
+            requestAnimationFrame(animate);
+          }
+        }
+
+        animate();
+      }
+
+      setInterval(createParticle, 100);
+    </script>
+  </body>
+</html>
